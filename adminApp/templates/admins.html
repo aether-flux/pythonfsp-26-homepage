@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+  </head>
+  <body>
+
+    <div class="container">
+
+      <h2>Admins:</h2>
+
+       <table> 
+         <tr> 
+           <th>Name</th> 
+           <th>Email</th> 
+           <th>Role</th> 
+           <th>Options</th> 
+           {% if request.session.admin.role != "subadmin" %}
+           <th>Edit Settings</th> 
+           {% endif %}
+         </tr> 
+
+         {% for i in a %} 
+         <tr> 
+           <td>{{i.name}}</td> 
+           <td>{{i.email}}</td> 
+           <td>{{i.role}}</td> 
+           <td>{{i.opt}}</td> 
+           {% if request.session.admin.role != "subadmin" %}
+           <td>
+             {% if i.role != "superadmin" %}
+             <a href="editPerms/{{i.id}}">Edit permissions</a>
+             {% endif %}
+           </td> 
+           {% endif %}
+         </tr> 
+         {% endfor %} 
+       </table>
+
+    </div>
+  
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+
+    <ul class="nav">
+      <li><a href="index">Home</a></li>
+      <li><a href="about">About Us</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="register">Register</a></li>
+      <li><a href="students">Students List</a></li>
+      <li class="logout"><a href="logout">Logout</a></li>
+    </ul>
+
+    <br />
+    <div class="container">
+      <h1>Hello, {{request.session.admin.name}}!</h1>
+      <p>Welcome to the home page of the website.</p>
+      <img src="{% static 'heroimg.jpg' %}" />
+    </div>
+  
+  </body>
+</html>

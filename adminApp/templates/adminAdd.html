@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Admin</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+
+    <div class="container">
+      <h1>Add Admin</h1>
+
+      <form action="adminCreate">
+        <input type="text" name="name" placeholder="Name" />
+        <input type="email" name="email" placeholder="Email address" />
+        <input type="password" name="pwd" placeholder="Password" />
+        <select name="role">
+          <option value="subadmin">Sub-admin</option>
+          <option value="superadmin">Super-admin</option>
+        </select>
+        <input type="submit" value="Add admin user" />
+      </form>
+    </div>
+  
+  </body>
+</html>

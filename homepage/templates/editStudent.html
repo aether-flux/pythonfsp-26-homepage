@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Student Details</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+  </head>
+  <body>
+
+    <ul class="nav">
+      <li><a href="index">Home</a></li>
+      <li><a href="about">About Us</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="register">Register</a></li>
+      <li><a href="students">Students List</a></li>
+      <li class="logout"><a href="logout">Logout</a></li>
+    </ul>
+
+    <br />
+    <div class="container">
+      <h1>Edit Details</h1>
+
+      <br />
+      <form action="../upd/{{s.id}}">
+        <input type="text" name="name" value="{{s.name}}" placeholder="Name" />
+        <input type="text" name="dept" value="{{s.dept}}" placeholder="Department" />
+        <input type="text" name="address" value="{{s.address}}" placeholder="Address" />
+        <input type="text" name="pincode" value="{{s.pincode}}" placeholder="Pincode" />
+        <input type="text" name="city" value="{{s.city}}" placeholder="City" />
+        <input type="text" name="state" value="{{s.state}}" placeholder="State" />
+        <input type="text" name="phno" value="{{s.phno}}" placeholder="Phone number" />
+        <input type="email" name="email" value="{{s.email}}" placeholder="Email address" />
+        <input type="submit" value="Edit" />
+      </form>
+    </div>
+  
+  </body>
+</html>

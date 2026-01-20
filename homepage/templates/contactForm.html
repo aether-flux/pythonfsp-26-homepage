@@ -1,0 +1,33 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+
+    <ul class="nav">
+      <li><a href="index">Home</a></li>
+      <li><a href="about">About Us</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="register">Register</a></li>
+      <li><a href="students">Students List</a></li>
+      <li class="logout"><a href="logout">Logout</a></li>
+    </ul>
+
+    <br />
+    <div class="container">
+      <h2>Leave a review</h2>
+      <form action="reviewSubmit">
+        <input type="text" name="name" placeholder="Name" />
+        <input type="text" name="review" placeholder="Review" />
+        <input type="submit" value="Submit" />
+      </form>
+    </div>
+  
+  </body>
+</html>

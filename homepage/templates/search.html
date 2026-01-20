@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+  </head>
+  <body>
+
+    <ul class="nav">
+      <li><a href="index">Home</a></li>
+      <li><a href="about">About Us</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="register">Register</a></li>
+      <li><a href="students">Students List</a></li>
+      <li class="logout"><a href="logout">Logout</a></li>
+    </ul>
+
+    <br />
+    <div class="container">
+
+      <form action="search">
+        <select name="s1">
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="ECE">ECE</option>
+        </select>
+        <input type="submit" value="Search">
+      </form>
+
+      <br />
+      <h2>Students:</h2>
+
+      <div class="item-cont">
+        {% for i in s %}
+        <div class="item">
+          <h3>{{i.name}}</h3>
+          <div class="details">
+            <p>Dept: {{i.dept}}</p>
+            <p>Address: {{i.address}}</p>
+            <p>Pincode: {{i.pincode}}</p>
+            <p>City, State: {{i.city}}, {{i.state}}</p>
+            <p>Contact: {{i.phno}}</p>
+            <p>Email: {{i.email}}</p>
+          </div>
+          <button class="editbtn"><a href="edit/{{i.id}}">Edit</a></button>
+          <button class="delbtn"><a href="dele/{{i.id}}">Delete</a></button>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  
+  </body>
+</html>

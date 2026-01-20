@@ -1,0 +1,58 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+
+    <ul class="nav">
+      <li><a href="index">Home</a></li>
+      <li><a href="about">About Us</a></li>
+      <li><a href="contact">Contact Us</a></li>
+      <li><a href="register">Register</a></li>
+      <li><a href="students">Students List</a></li>
+      <li class="logout"><a href="logout">Logout</a></li>
+    </ul>
+
+    <br />
+    <div class="container">
+      <h1>Contact Us</h1>
+      <ul>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+
+      <br />
+      <h3>All Reviews</h3>
+      <!-- <table> -->
+      <!--   <tr> -->
+      <!--     <th>Name</td> -->
+      <!--     <th>Review</td> -->
+      <!--   </tr> -->
+      <!---->
+      <!--   {% for i in r %} -->
+      <!--   <tr> -->
+      <!--     <td>{{i.name}}</td> -->
+      <!--     <td>{{i.review}}</td> -->
+      <!--   </tr> -->
+      <!--   {% endfor %} -->
+      <!-- </table> -->
+
+      <div class="item-cont">
+        {% for i in r %}
+        <div class="item">
+          <h3>{{i.name}}</h3>
+          <p>{{i.review}}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  
+  </body>
+</html>

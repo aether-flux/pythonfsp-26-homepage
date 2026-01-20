@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Permissions</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet">
+  </head>
+  <body>
+
+    <div class="container">
+      <h1>Edit Admin</h1>
+
+      <form action="../edit/{{a.id}}">
+        <input type="text" name="name" placeholder="Name" value="{{a.name}}" />
+        <input type="email" name="email" placeholder="Email address" value="{{a.email}}" />
+        <!-- <select name="role"> -->
+        <!--   <option value="superadmin">Super-admin</option> -->
+        <!--   <option value="subadmin">Sub-admin</option> -->
+        <!--   <option value="regadmin">Regular-admin</option> -->
+        <!-- </select> -->
+        <input type="checkbox" name="about" value="about">About</input>
+        <input type="checkbox" name="contact" value="contact">Contact</input>
+        <input type="submit" value="Edit permissions">
+      </form>
+    </div>
+  
+  </body>
+</html>
