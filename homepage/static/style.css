@@ -4,20 +4,20 @@
     box-sizing: border-box;
 }
 
-ul {
-  width: auto;
-  height: 100px;
-}
+/* ul { */
+/*   width: auto; */
+/*   height: 100px; */
+/* } */
 
 ul li {
-  /* width: 100px; */
+  /* width: 150px; */
   /* height: 40px; */
   background-color: beige;
-  float: left;
-  margin-right: 30px;
+  /* float: left; */
+  /* margin-right: 30px; */
   list-style: none;
   text-align: center;
-  padding: 10px 20px;
+  padding: 8px 15px;
   border-radius: 5px;
 }
 
@@ -27,8 +27,14 @@ ul a {
 }
 
 .nav {
-  padding: 20px 60px;
-  margin-left: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100dvw;
+  padding: 30px;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .nav .logout {

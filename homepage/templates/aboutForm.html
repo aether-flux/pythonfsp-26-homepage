@@ -13,14 +13,20 @@
     <ul class="nav">
       <li><a href="index">Home</a></li>
       <li><a href="about">About Us</a></li>
+      <li><a href="aboutupd">Update About</a></li>
       <li><a href="contact">Contact Us</a></li>
+      <li><a href="contactForm">Add Review</a></li>
       <li><a href="register">Register</a></li>
       <li><a href="students">Students List</a></li>
+      <li><a href="/aec">Admin Login</a></li>
+      <li><a href="/aec/addAdmin">Add Admin</a></li>
+      <li><a href="/aec/admins">View Admins</a></li>
       <li class="logout"><a href="logout">Logout</a></li>
     </ul>
 
     <br />
     <div class="container">
+      {% if 'about,' in request.session.admin.opt %}
       <h1>New Section</h1>
 
       <form action="updateAbout">
@@ -28,6 +34,9 @@
         <input type="text" name="description" placeholder="Description" />
         <input type="submit" value="Add feature" />
       </form>
+      {% else %}
+      <h3 class="err">You do not have the permissions to access this page.</h3>
+      {% endif %}
     </div>
   
   </body>

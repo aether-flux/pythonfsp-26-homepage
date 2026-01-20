@@ -18,17 +18,29 @@ def adlog(request):
         return redirect('/aec')
 
 def addAdmin(request):
-    return render(request, 'adminAdd.html')
+    if 'admin' in request.session:
+        a = request.session['admin']
+        if a['role'] == "superadmin":
+            return render(request, 'adminAdd.html')
+        else:
+            return redirect('/aec')
+    else:
+        return redirect('/aec')
 
 def adminCreate(request):
-    a = adminModel()
-    a.name = request.GET['name']
-    a.email = request.GET['email']
-    a.pwd = request.GET['pwd']
-    a.role = request.GET['role']
-    a.save()
+    if 'admin' in request.session:
+        a = request.session['admin']
+        if a['role'] == "superadmin":
+            a = adminModel()
+            a.name = request.GET['name']
+            a.email = request.GET['email']
+            a.pwd = request.GET['pwd']
+            a.role = request.GET['role']
+            a.opt = "about,contact,"
+            a.save()
 
     return redirect('/aec')
+        
 
 def editPerms(request, id):
     if 'admin' in request.session:

@@ -4,10 +4,10 @@
     box-sizing: border-box;
 }
 
-ul {
-  width: auto;
-  height: 100px;
-}
+/* ul { */
+/*   width: auto; */
+/*   height: 100px; */
+/* } */
 
 ul li {
   width: 150px;
@@ -26,9 +26,17 @@ ul a {
   color: black;
 }
 
+/* .nav { */
+/*   padding: 20px 60px; */
+/*   margin-left: 170px; */
+/* } */
+
 .nav {
-  padding: 20px 60px;
-  margin-left: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100dvw;
 }
 
 img {

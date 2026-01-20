@@ -17,11 +17,11 @@ def about(request):
 
 def aboutupd(request):
     if 'admin' in request.session:
-        a = request.session['admin']
-        if "about," in a['opt']:
-            return render(request, 'aboutForm.html')
-        else:
-            return redirect('/aec/')
+        # a = request.session['admin']
+        # if "about," in a['opt']:
+        return render(request, 'aboutForm.html')
+        # else:
+        #     return redirect('/aec/')
     else:
         return redirect('/aec/')
 
@@ -34,11 +34,11 @@ def contact(request):
 
 def contactForm(request):
     if 'admin' in request.session:
-        a = request.session['admin']
-        if 'contact,' in a['opt']:
-            return render(request, 'contactForm.html')
-        else:
-            return redirect('/aec/')
+        # a = request.session['admin']
+        # if 'contact,' in a['opt']:
+        return render(request, 'contactForm.html')
+        # else:
+        #     return redirect('/aec/')
     else:
         return redirect('/aec/')
 

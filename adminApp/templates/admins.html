@@ -10,10 +10,28 @@
   </head>
   <body>
 
+    <ul class="nav">
+      <li><a href="/home/index">Home</a></li>
+      <li><a href="/home/about">About Us</a></li>
+      <li><a href="/home/aboutupd">Update About</a></li>
+      <li><a href="/home/contact">Contact Us</a></li>
+      <li><a href="/home/contactForm">Add Review</a></li>
+      <li><a href="/home/register">Register</a></li>
+      <li><a href="/home/students">Students List</a></li>
+      <li><a href="/aec">Admin Login</a></li>
+      <li><a href="/aec/addAdmin">Add Admin</a></li>
+      <li><a href="/aec/admins">View Admins</a></li>
+      <li class="logout"><a href="/home/logout">Logout</a></li>
+    </ul>
+
     <div class="container">
 
       <h2>Admins:</h2>
 
+      {% if request.session.admin.role != "superadmin" %}
+      <h3 class="err">You do not have the permissions to access this page.</h3>
+
+      {% else %}
        <table> 
          <tr> 
            <th>Name</th> 
@@ -41,6 +59,7 @@
          </tr> 
          {% endfor %} 
        </table>
+       {% endif %}
 
     </div>
   

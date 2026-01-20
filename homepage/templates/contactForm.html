@@ -13,20 +13,29 @@
     <ul class="nav">
       <li><a href="index">Home</a></li>
       <li><a href="about">About Us</a></li>
+      <li><a href="aboutupd">Update About</a></li>
       <li><a href="contact">Contact Us</a></li>
+      <li><a href="contactForm">Add Review</a></li>
       <li><a href="register">Register</a></li>
       <li><a href="students">Students List</a></li>
+      <li><a href="/aec">Admin Login</a></li>
+      <li><a href="/aec/addAdmin">Add Admin</a></li>
+      <li><a href="/aec/admins">View Admins</a></li>
       <li class="logout"><a href="logout">Logout</a></li>
     </ul>
 
     <br />
     <div class="container">
+      {% if 'contact,' in request.session.admin.opt %}
       <h2>Leave a review</h2>
       <form action="reviewSubmit">
         <input type="text" name="name" placeholder="Name" />
         <input type="text" name="review" placeholder="Review" />
         <input type="submit" value="Submit" />
       </form>
+      {% else %}
+      <h3 class="err">You do not have the permissions to access this page.</h3>
+      {% endif %}
     </div>
   
   </body>
